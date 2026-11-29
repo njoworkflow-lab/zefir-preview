@@ -47,7 +47,9 @@
     if (b.no === 1) Z.C.card = text; else { Z.C.b[b.id] = Z.C.b[b.id] || {}; Z.C.b[b.id].c = text; if (!text && !Z.C.b[b.id].t) delete Z.C.b[b.id]; }
   }
   function setTo(b, to) { Z.C.b[b.id] = Z.C.b[b.id] || {}; Z.C.b[b.id].t = +to || 0; if (!Z.C.b[b.id].t && !Z.C.b[b.id].c) delete Z.C.b[b.id]; }
-  function store(later) { clearTimeout(wait); if (later) { wait = setTimeout(function () { Z.save(); }, 600); try { localStorage.setItem('zs-cart', JSON.stringify(Z.C)); } catch (e) {} } else Z.save(); }
+  /* typing is sent 600 ms after the last key, but the store is told at once that a change is coming (ZSH.edit, js/cart.js):
+     an answer to an earlier save that lands meanwhile no longer replaces the cards being typed (PR #118: card 2 was lost) */
+  function store(later) { clearTimeout(wait); if (later) { if (window.ZSH && ZSH.edit) ZSH.edit(Z.C); wait = setTimeout(function () { Z.save(); }, 600); try { localStorage.setItem('zs-cart', JSON.stringify(Z.C)); } catch (e) {} } else Z.save(); }
 
   /* the quiet link under each line, and the sheet of the open line */
   function links() {
