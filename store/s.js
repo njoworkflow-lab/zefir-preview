@@ -481,11 +481,11 @@
     document.addEventListener('change',function(e){ var c=e.target.closest('[data-cmp]'); if(!c) return; var f=c.dataset.cmp;
       if(c.checked){ sel.push(f); if(sel.length>2){ var old=sel.shift(); var oc=$('[data-cmp="'+old+'"]'); if(oc) oc.checked=false; } } else sel=sel.filter(function(x){ return x!==f; });
       cb.hidden=!sel.length; $('#cmpn').textContent = sel.length<2 ? 'Выберите ещё один вкус' : CMP[sel[0]].n+' и '+CMP[sel[1]].n; $('#cmpgo').disabled=sel.length<2; });
-    $('#cmpgo').addEventListener('click',function(){ var v=$('#cmpview'); v.hidden=false; v.innerHTML=sel.map(function(f){ var c=CMP[f]; return '<div class="c v-'+f+'"><img src="'+c.img+'" alt="'+c.n+' внутри"><b>'+c.n+'</b><p>'+c.line+'</p><p><b style="font:500 13px/1.3 var(--sans);color:var(--ink)">Состав:</b> '+c.ing+'</p><button class="btn buy" type="button" data-add="'+f+'">В корзину — 750 ₽</button></div>'; }).join(''); v.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }); }
+    $('#cmpgo').addEventListener('click',function(){ var v=$('#cmpview'); v.hidden=false; v.innerHTML=sel.map(function(f){ var c=CMP[f]; return '<div class="c v-'+f+'"><img src="'+c.img+'" alt="'+c.n+' внутри"><b>'+c.n+'</b><p>'+c.line+'</p><p><b style="font:500 13px/1.3 var(--sans);color:var(--ink)">Состав:</b> '+c.ing+'</p><button class="btn buy" type="button" data-add="'+f+'">В корзину — '+rub(cost(f))+'</button></div>'; }).join(''); v.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }); }
 
   /* ---------- corporate: slide the number of people ---------- */
   var ppl=$('#ppl');
-  if(ppl){ function crowd(){ var n=+ppl.value; $('#pplv').textContent=n; $('#ppls').textContent=rub(n*750)+' без доставки'; var b=$('#pplb'); b.innerHTML=new Array(Math.min(n,200)).fill('<i></i>').join('');
+  if(ppl){ function crowd(){ var n=+ppl.value; $('#pplv').textContent=n; $('#ppls').textContent='от '+rub(n*Math.min.apply(null,FL.map(cost)))+' без доставки';   /* the cheapest box's own price (brief audit 29 Nov: no fixed figure) */ var b=$('#pplb'); b.innerHTML=new Array(Math.min(n,200)).fill('<i></i>').join('');
       $('#pplp').textContent = n<=30 ? 'Можно оплатить на сайте: «Ассорти» в подарок к заказу от трёх коробок.' : 'От 30 коробок — по счёту, с менеджером. Скидки для компаний — по договорённости.'; }
     ppl.addEventListener('input',crowd); crowd(); }
 

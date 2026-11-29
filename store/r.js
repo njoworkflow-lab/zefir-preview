@@ -76,7 +76,7 @@
   /* ---------- drawing ---------- */
   function all() { return (S.recipients || []).concat(extra); }
   function boxesOf(n) { return (S.boxes || []).filter(function (b) { return b.to === n; }); }
-  function complete(r) { return r.name.trim() && r.phone.replace(/\D/g, '').length >= 10 && r.city.trim() && (r.method === 'pvz' ? r.pvz_code || r.pvz_label : r.address.street.trim() && r.address.house.trim()); }
+  function complete(r) { return r.name.trim() && r.phone.replace(/\D/g, '').length >= 10 && r.city.trim() && (r.method === 'pvz' ? r.pvz_code || r.pvz_label : r.address.street.trim() && r.address.house.trim() && r.address.flat.trim()); }   /* owner, 29 Nov: the apartment is required everywhere */
   function qline(r) {
     var q = r.quote;
     if (!r.city.trim()) return '<p class="small rq">Доставка: укажите город</p>';
@@ -115,7 +115,7 @@
       }
     } else {
       h += '<div class="two"><div class="fld"><label for="' + k + 'd">Улица</label><input id="' + k + 'd" data-ra="street" value="' + esc(r.address.street) + '"></div><div class="fld"><label for="' + k + 'e">Дом</label><input id="' + k + 'e" data-ra="house" value="' + esc(r.address.house) + '"></div></div>' +
-        '<div class="two"><div class="fld"><label for="' + k + 'f">Квартира или офис</label><input id="' + k + 'f" data-ra="flat" value="' + esc(r.address.flat) + '"></div><div class="fld"><label for="' + k + 'g">Для курьера — по' + NB + 'желанию</label><input id="' + k + 'g" data-ra="comment" value="' + esc(r.address.comment) + '"></div></div>';
+        '<div class="two"><div class="fld"><label for="' + k + 'f">Квартира или офис</label><input id="' + k + 'f" data-ra="flat" value="' + esc(r.address.flat) + '" aria-describedby="' + k + 'fh"><p class="small rhint" id="' + k + 'fh">Если квартиры нет — напишите «частный дом» или «офис»</p></div><div class="fld"><label for="' + k + 'g">Для курьера — по' + NB + 'желанию</label><input id="' + k + 'g" data-ra="comment" value="' + esc(r.address.comment) + '"></div></div>';
     }
     return h + qline(r) + (complete(r) ? '<p><button class="link" type="button" data-rok="' + n + '">Готово</button></p>' : '') + '</section>';
   }
